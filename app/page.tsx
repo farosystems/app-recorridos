@@ -7,6 +7,7 @@ import { AddStopForm } from '@/components/add-stop-form'
 import { StopsList } from '@/components/stops-list'
 import { RouteStatsDisplay } from '@/components/route-stats'
 import { useRoute } from '@/hooks/use-route'
+import { printRoute } from '@/lib/print-route'
 import type { Passenger } from '@/lib/types'
 
 export default function Home() {
@@ -34,7 +35,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Header onClearRoute={clearRoute} hasStops={stops.length > 0} />
+      <Header onClearRoute={clearRoute} onPrint={() => printRoute(stops, stats, routeGeometry)} hasStops={stops.length > 0} />
 
       <main className="flex-1 p-4 lg:p-6">
         <div className="max-w-[1800px] mx-auto space-y-6">

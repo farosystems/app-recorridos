@@ -1,14 +1,15 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { Bus, RotateCcw } from 'lucide-react'
+import { Bus, RotateCcw, Printer } from 'lucide-react'
 
 interface HeaderProps {
   onClearRoute: () => void
+  onPrint: () => void
   hasStops: boolean
 }
 
-export function Header({ onClearRoute, hasStops }: HeaderProps) {
+export function Header({ onClearRoute, onPrint, hasStops }: HeaderProps) {
   return (
     <header className="bg-card border-b border-border px-6 py-4">
       <div className="max-w-[1800px] mx-auto flex items-center justify-between">
@@ -27,10 +28,16 @@ export function Header({ onClearRoute, hasStops }: HeaderProps) {
         </div>
 
         {hasStops && (
-          <Button variant="outline" onClick={onClearRoute} className="gap-2 bg-transparent">
-            <RotateCcw className="h-4 w-4" />
-            Limpiar Recorrido
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" onClick={onPrint} className="gap-2 bg-transparent">
+              <Printer className="h-4 w-4" />
+              Imprimir PDF
+            </Button>
+            <Button variant="outline" onClick={onClearRoute} className="gap-2 bg-transparent">
+              <RotateCcw className="h-4 w-4" />
+              Limpiar Recorrido
+            </Button>
+          </div>
         )}
       </div>
     </header>
