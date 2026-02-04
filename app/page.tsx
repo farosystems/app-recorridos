@@ -61,6 +61,27 @@ export default function Home() {
           </div>
         </div>
       </main>
+
+      <footer className="border-t border-border py-3 px-6 mt-auto">
+        <div className="max-w-[1800px] mx-auto flex items-center justify-center gap-1 text-xs text-muted-foreground">
+          <span>Desarrollado por</span>
+          <a
+            href="https://www.linkedin.com/in/facundo-diaz-1a23282b6/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline font-medium"
+          >
+            Facundo Díaz
+          </a>
+          <span>·</span>
+          <a
+            href="mailto:facundodiaz2727@gmail.com"
+            className="text-primary hover:underline"
+          >
+            facundodiaz2727@gmail.com
+          </a>
+        </div>
+      </footer>
     </div>
   )
 }

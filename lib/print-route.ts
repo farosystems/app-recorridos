@@ -13,15 +13,6 @@ function lat2tile(lat: number, zoom: number): number {
   return (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * Math.pow(2, zoom)
 }
 
-function tile2lng(x: number, zoom: number): number {
-  return (x / Math.pow(2, zoom)) * 360 - 180
-}
-
-function tile2lat(y: number, zoom: number): number {
-  const n = Math.PI - (2 * Math.PI * y) / Math.pow(2, zoom)
-  return (180 / Math.PI) * Math.atan(Math.sinh(n))
-}
-
 function latlngToPixel(lat: number, lng: number, minTileX: number, minTileY: number, zoom: number): { x: number; y: number } {
   const x = (lng2tile(lng, zoom) - minTileX) * 256
   const y = (lat2tile(lat, zoom) - minTileY) * 256
@@ -342,8 +333,8 @@ function buildPrintHTML(stops: Stop[], stats: RouteStats, mapDataUrl: string): s
   </table>
 
   <div class="footer">
-    <span>Generado por Rutas Municipales</span>
-    <span>Documento de impresión — no modificar</span>
+    <span>Desarrollado por <a href="https://www.linkedin.com/in/facundo-diaz-1a23282b6/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;">Facundo Díaz</a> · <a href="mailto:facundodiaz2727@gmail.com" style="color:#1d4ed8;">facundodiaz2727@gmail.com</a></span>
+    <span>Rutas Municipales — Gestión de transporte escolar</span>
   </div>
 </body>
 </html>`
@@ -357,15 +348,17 @@ export async function printRoute(stops: Stop[], stats: RouteStats, routeGeometry
   const mapDataUrl = await renderStaticMap(stops, routeGeometry, 680, 360)
   const html = buildPrintHTML(stops, stats, mapDataUrl)
 
-  const printWindow = window.open('', '_blank')
-  if (!printWindow) return
+  const blob = new Blob([html], { type: 'text/html' })
+  const url = URL.createObjectURL(blob)
+  const printWindow = window.open(url, '_blank')
+  if (!printWindow) {
+    URL.revokeObjectURL(url)
+    return
+  }
 
-  printWindow.document.write(html)
-  printWindow.document.close()
-
-  // Esperar a que la ventana cargue antes de llamar a print()
   printWindow.onload = () => {
     printWindow.print()
     printWindow.close()
+    URL.revokeObjectURL(url)
   }
 }
